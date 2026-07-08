@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  password      String
+  governmentId  String    @unique
+  governmentIdType String // "passport", "drivers_license", "national_id"
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  properties    Property[]
+  bookings      Booking[]
+  reviews       Review[]
+
+  @@map("users")
+}
+
+model Property {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  country     String
+  latitude    Float?
+  longitude   Float?
+  price       Float
+  currency    String    @default("USD")
+  propertyType String   // "apartment", "house", "condo", "studio", "room"
+  bedrooms    Int
+  bathrooms   Float
+  area        Float?    // in square feet/meters
+  furnished   Boolean   @default(false)
+  petFriendly Boolean   @default(false)
+  parking     Boolean   @default(false)
+  wifi        Boolean   @default(false)
+  airConditioning Boolean @default(false)
+  heating     Boolean   @default(false)
+  laundry     Boolean   @default(false)
+  gym         Boolean   @default(false)
+  pool        Boolean   @default(false)
+  balcony     Boolean   @default(false)
+  garden      Boolean   @default(false)
+  images      String    @default("[]") // JSON-encoded array of image URLs
+  isAvailable Boolean   @default(true)
+  availableFrom DateTime?
+  availableTo   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  ownerId     String
+  owner       User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  bookings    Booking[]
+  reviews     Review[]
+
+  @@map("properties")
+}
+
+model Booking {
+  id          String    @id @default(cuid())
+  startDate   DateTime
+  endDate     DateTime
+  totalPrice  Float
+  status      String    @default("pending") // "pending", "confirmed", "cancelled", "completed"
+  message     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  propertyId  String
+  property    Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  tenantId    String
+  tenant      User      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("bookings")
+}
+
+model Review {
+  id          String    @id @default(cuid())
+  rating      Int       // 1-5 stars
+  comment     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  propertyId  String
+  property    Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  reviewerId  String
+  reviewer    User      @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, reviewerId])
+  @@map("reviews")
+}
