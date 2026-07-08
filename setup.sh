@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "Setting up RentSure - Broker-Free Rental Platform"
+echo "Setting up RentKaro - Broker-Free Rental Platform"
 echo "=================================================="
 
 if ! command -v node &> /dev/null; then
@@ -63,4 +63,3 @@ echo "2. Run 'npm run dev' to start the development server"
 echo "3. Open http://localhost:3000 in your browser"
 echo ""
 echo "For more information, see README.md"
-

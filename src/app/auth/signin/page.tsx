@@ -63,7 +63,7 @@ export default function SignInPage() {
               </div>
               <CardTitle className="text-2xl">Welcome back</CardTitle>
               <CardDescription>
-                Sign in to your RentSure account
+                Sign in to your RentKaro account
               </CardDescription>
             </CardHeader>
             <CardContent>

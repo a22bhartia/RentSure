@@ -71,7 +71,7 @@ export default function SignUpPage() {
               </div>
               <CardTitle className="text-2xl">Create your account</CardTitle>
               <CardDescription>
-                Join RentSure and start your rental journey
+                Join RentKaro and start your rental journey
               </CardDescription>
             </CardHeader>
             <CardContent>

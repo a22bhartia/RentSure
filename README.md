@@ -1,6 +1,6 @@
-# RentSure
+# RentKaro
 
-RentSure is a full-stack broker-free rental platform that helps tenants discover verified rental properties and helps owners manage listings, bookings, and tenant interest from a secure dashboard.
+RentKaro is a full-stack broker-free rental platform that helps tenants discover verified rental properties and helps owners manage listings, bookings, and tenant interest from a secure dashboard.
 
 ## Features
 
@@ -29,7 +29,7 @@ RentSure is a full-stack broker-free rental platform that helps tenants discover
 
 ## Project Architecture
 
-RentSure uses the Next.js App Router. UI routes live under `src/app`, API handlers live under `src/app/api`, shared UI components live under `src/components`, and reusable server/client helpers live under `src/lib`.
+RentKaro uses the Next.js App Router. UI routes live under `src/app`, API handlers live under `src/app/api`, shared UI components live under `src/components`, and reusable server/client helpers live under `src/lib`.
 
 The application stores core rental marketplace data through Prisma models:
 
@@ -49,7 +49,7 @@ The application stores core rental marketplace data through Prisma models:
 
 ```bash
 git clone <repository-url>
-cd RentSure
+cd RentKaro
 npm install
 cp .env.example .env.local
 npm run db:push
@@ -92,7 +92,7 @@ Screenshots can be added after the app is running locally or deployed.
 ## Folder Structure
 
 ```text
-RentSure/
+RentKaro/
 +-- prisma/
 |   +-- schema.prisma
 +-- src/

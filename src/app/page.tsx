@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose RentSure?
+              Why Choose RentKaro?
             </h2>
             <p className="text-xl text-gray-600">
               We&apos;re revolutionizing the rental market by connecting tenants and property owners directly.
@@ -157,10 +157,10 @@ export default function HomePage() {
           <div className="text-center">
             <div className="flex items-center justify-center space-x-2 mb-4">
               <Home className="h-6 w-6" />
-              <span className="text-xl font-bold">RentSure</span>
+              <span className="text-xl font-bold">RentKaro</span>
             </div>
             <p className="text-gray-400">
-              (c) 2026 RentSure. All rights reserved. Broker-free rental platform.
+              (c) 2026 RentKaro. All rights reserved. Broker-free rental platform.
             </p>
           </div>
         </div>

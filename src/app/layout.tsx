@@ -7,7 +7,7 @@ import { Toaster } from 'react-hot-toast'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'RentSure - Broker-Free Rental Platform',
+  title: 'RentKaro - Broker-Free Rental Platform',
   description: 'Find and list rental properties without brokers. Direct connection between property owners and tenants.',
 }
 
